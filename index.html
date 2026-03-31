@@ -213,9 +213,9 @@
             </p>
              <p class="student-presenter">تقديم الطالب: قيس طلال الجازي</p>
             
-            <div class="input-group">
+            <div class="input-group" style="position: relative;">
                 <label for="studentName">اسم المتقدم للامتحان</label>
-                <input type="text" id="studentName" placeholder="اكتب اسمك هنا...">
+                <input type="text" id="studentName" aria-required="true" aria-describedby="name-error" onkeypress="handleKeyPress(event)" placeholder="اكتب اسمك هنا..."><div id="name-error" style="color: var(--danger-color); font-size: 0.9em; display: none; margin-top: 5px;" role="alert">يرجى إدخال اسمك لبدء الامتحان.</div>
             </div>
 
             <button onclick="startExam()" class="btn">بدء الامتحان</button>
@@ -299,14 +299,30 @@
     const optionLetters = ['أ', 'ب', 'ج', 'د'];
     let studentName = "";
 
+    function handleKeyPress(e) {
+        if (e.key === 'Enter') {
+            startExam();
+        } else {
+            document.getElementById('name-error').style.display = 'none';
+            document.getElementById('studentName').style.borderColor = '#ccc';
+        }
+    }
+
     // Function to start the exam
     function startExam() {
         studentName = document.getElementById('studentName').value.trim();
+        const errorDiv = document.getElementById('name-error');
+        const nameInput = document.getElementById('studentName');
+
         if (studentName === "") {
-            alert("يرجى إدخال اسمك لبدء الامتحان.");
+            errorDiv.style.display = 'block';
+            nameInput.style.borderColor = 'var(--danger-color)';
+            nameInput.focus();
             return;
         }
 
+        errorDiv.style.display = 'none';
+        nameInput.style.borderColor = '#ccc';
         document.getElementById('welcome-screen').style.display = 'none';
         document.getElementById('exam-screen').style.display = 'block';
         renderQuestions();
