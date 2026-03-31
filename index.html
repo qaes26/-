@@ -315,6 +315,9 @@
     // Function to render questions inside the form
     function renderQuestions() {
         const examForm = document.getElementById('examForm');
+        // Remove existing questions if any to ensure idempotency
+        examForm.querySelectorAll('.question-container').forEach(el => el.remove());
+
         let questionsHTML = '';
         questions.forEach((item, index) => {
             questionsHTML += `<div class="question-container" id="q-container-${index + 1}">`;
@@ -330,8 +333,7 @@
             questionsHTML += `<div id="feedback-${index + 1}" class="feedback-text"></div></div>`;
         });
         // Insert questions before the submit button
-        const submitBtn = examForm.querySelector('.btn');
-        examForm.innerHTML = questionsHTML + submitBtn.outerHTML;
+        examForm.insertAdjacentHTML('afterbegin', questionsHTML);
     }
 
     // Function to update progress bar
