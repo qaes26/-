@@ -1,409 +1,217 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>امتحان محوسب - الفصل الثالث</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary-color: #007bff;
-            --secondary-color: #6c757d;
-            --success-color: #28a745;
-            --danger-color: #dc3545;
-            --light-color: #f8f9fa;
-            --dark-color: #343a40;
-            --bg-color: #eef2f5;
-            --font-family: 'Cairo', sans-serif;
-        }
-
-        body {
-            font-family: var(--font-family);
-            background-color: var(--bg-color);
-            color: var(--dark-color);
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 900px;
-            background-color: #fff;
-            padding: 40px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
-
-        /* --- Welcome Screen --- */
-        #welcome-screen {
-            text-align: center;
-        }
-
-        #welcome-screen h1 {
-            color: var(--primary-color);
-            font-size: 2.5em;
-        }
-
-        #welcome-screen .intro-text {
-            font-size: 1.1em;
-            color: var(--secondary-color);
-            line-height: 1.7;
-        }
-        
-        #welcome-screen .student-presenter {
-             font-weight: bold;
-             color: var(--dark-color);
-        }
-
-        .input-group {
-            margin: 30px 0;
-        }
-
-        .input-group label {
-            font-size: 1.2em;
-            font-weight: bold;
-            display: block;
-            margin-bottom: 10px;
-        }
-
-        .input-group input {
-            width: 70%;
-            padding: 12px;
-            border-radius: 8px;
-            border: 2px solid #ccc;
-            font-family: var(--font-family);
-            font-size: 1.1em;
-            transition: border-color 0.3s;
-        }
-
-        .input-group input:focus {
-            outline: none;
-            border-color: var(--primary-color);
-        }
-
-        .btn {
-            padding: 15px 40px;
-            font-size: 1.2em;
-            font-weight: bold;
-            color: #fff;
-            background: linear-gradient(45deg, #007bff, #0056b3);
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.4);
-        }
-
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(0, 123, 255, 0.5);
-        }
-
-        /* --- Exam Screen --- */
-        #exam-screen {
-            display: none; /* Hidden by default */
-        }
-
-        #progress-bar {
-            width: 100%;
-            background-color: #e0e0e0;
-            border-radius: 10px;
-            margin-bottom: 30px;
-        }
-
-        #progress {
-            width: 0%;
-            height: 15px;
-            background: linear-gradient(45deg, var(--success-color), #218838);
-            border-radius: 10px;
-            transition: width 0.5s ease-in-out;
-        }
-        
-        .question-container {
-            margin-bottom: 25px;
-            padding: 25px;
-            border: 1px solid #ddd;
-            border-radius: 12px;
-            transition: all 0.3s ease;
-            border-right: 7px solid var(--primary-color);
-            background-color: #fff;
-        }
-
-        .question-container p {
-            font-weight: bold;
-            font-size: 1.2em;
-            margin-top: 0;
-            color: var(--dark-color);
-        }
-
-        .question-container label {
-            margin-right: 15px;
-            line-height: 2;
-            font-size: 1.1em;
-            cursor: pointer;
-        }
-        
-        .option-div {
-            padding: 5px 0;
-        }
-
-        input[type="radio"] {
-            margin-left: 10px;
-            transform: scale(1.2);
-        }
-
-        /* --- Result & Feedback Styles --- */
-        #result {
-            padding: 30px;
-            margin-bottom: 30px;
-            border-radius: 12px;
-            text-align: center;
-            font-size: 1.5em;
-            font-weight: bold;
-            display: none;
-        }
-
-        .correct {
-            border-right-color: var(--success-color);
-            background-color: #f0fff4;
-        }
-
-        .incorrect {
-            border-right-color: var(--danger-color);
-            background-color: #fff5f5;
-        }
-
-        .feedback-text {
-            margin-top: 15px;
-            font-weight: bold;
-            font-size: 1.1em;
-        }
-        
-        .feedback-text .icon {
-            margin-left: 8px;
-            font-size: 1.2em;
-        }
-        
-        .correct-answer-text {
-            color: var(--success-color);
-        }
-        
-        .user-answer-text {
-            color: var(--danger-color);
-        }
-
-    </style>
+    <title>Study Schedule Organizer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    </script>
 </head>
-<body>
+<!-- To change the background color of the page, modify 'bg-gray-100' to another Tailwind color class (e.g., 'bg-blue-50') -->
+<body class="bg-gray-100 min-h-screen flex flex-col justify-between">
+    <div class="container mx-auto p-4 flex-grow">
+        <h1 class="text-3xl font-bold text-center mt-8 mb-4">Study Schedule Organizer</h1>
 
-    <div class="container">
-        <div id="welcome-screen">
-            <h1>امتحان محوسب</h1>
-            <h3>الفصل الثالث: نظم المعلومات الإدارية والعمليات الإدارية</h3>
-            <p class="intro-text">
-                يهدف هذا الاختبار إلى قياس مدى استيعاب المفاهيم الأساسية التي تم تناولها في هذا الفصل الهام.
-                <br>
-                يرجى إدخال اسمك ثم الضغط على "بدء الامتحان". أتمنى لك كل التوفيق.
-            </p>
-             <p class="student-presenter">تقديم الطالب: قيس طلال الجازي</p>
-            
-            <div class="input-group">
-                <label for="studentName">اسم المتقدم للامتحان</label>
-                <input type="text" id="studentName" placeholder="اكتب اسمك هنا...">
-            </div>
-
-            <button onclick="startExam()" class="btn">بدء الامتحان</button>
+        <div class="max-w-md mx-auto bg-white p-6 rounded-lg shadow-md mb-8">
+            <h2 class="text-xl font-semibold mb-4">Upload Schedule (PDF)</h2>
+            <input type="file" id="pdfUpload" accept=".pdf" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 mb-4"/>
+            <div id="status" class="text-sm text-gray-600 hidden">Processing...</div>
         </div>
 
-        <div id="exam-screen">
-            <div id="progress-bar">
-                <div id="progress"></div>
-            </div>
-
-            <div id="result"></div>
-            
-            <form id="examForm" onsubmit="return false;">
-                <button type="button" onclick="calculateScore()" class="btn">عرض النتيجة والتصحيح</button>
-            </form>
+        <!-- To change the background color of the next lecture card, modify 'bg-blue-600' below -->
+        <div id="nextLectureCard" class="max-w-md mx-auto bg-blue-600 text-white p-6 rounded-lg shadow-lg hidden text-center">
+            <h2 class="text-2xl font-bold mb-2">Next Lecture</h2>
+            <div id="subjectName" class="text-xl mb-1"></div>
+            <div id="lectureTime" class="text-lg mb-4 opacity-90"></div>
+            <div class="text-sm uppercase tracking-wide opacity-80 mb-1">Starts in</div>
+            <div id="countdown" class="text-4xl font-mono font-bold">00:00:00</div>
         </div>
     </div>
 
-<script>
-    const questions = [
-        { q: "ما هي العمليات الإدارية (Business Processes)؟", o: ["مجموعة من الأجهزة والبرمجيات.", "مجموعة من الأنشطة والخطوات المتسلسلة منطقياً لتحقيق هدف معين.", "الهيكل التنظيمي للمؤسسة.", "البيانات والمعلومات المخزنة في النظام."] },
-        { q: "مثال على عملية شراء المواد الخام يبدأ بـ:", o: ["دفع الفاتورة للمورد.", "استلام البضاعة من المورد.", "تحديد حاجة المخازن للمزيد من المواد.", "مقارنة الفاتورة مع وثيقة استلام البضاعة."] },
-        { q: "العمليات الوظيفية (Functional Processes) هي عمليات:", o: ["تتقاطع عبر عدة أقسام وظيفية.", "تتم داخل قسم وظيفي واحد محدد.", "تركز على العملاء الخارجيين فقط.", "تستخدمها الإدارة العليا فقط."] },
-        { q: "من الأمثلة على كيفية تغيير نظم المعلومات لطريقة أداء الأعمال:", o: ["زيادة الاعتماد على السجلات الورقية.", "إتاحة تحميل الكتب الإلكترونية بدلاً من شرائها ورقياً.", "تقليل استخدام البريد الإلكتروني.", "زيادة الحاجة للتواجد الفعلي في المكاتب."] },
-        { q: "نظم المعلومات التي تخدم المستوى التشغيلي وتتعامل مع المعاملات الروتينية اليومية هي:", o: ["نظم دعم القرار (DSS).", "نظم المعلومات الإدارية (MIS).", "نظم معالجة المعاملات (TPS).", "نظم دعم الإدارة التنفيذية (ESS)."] },
-        { q: "نظام الرواتب (Payroll System) هو مثال على:", o: ["نظم دعم القرار (DSS).", "نظم معالجة المعاملات (TPS).", "نظم العمل المعرفي (KWS).", "نظم دعم الإدارة التنفيذية (ESS)."] },
-        { q: "نظم العمل المعرفي والمكتب (KWS & OAS) تهدف بشكل أساسي إلى:", o: ["دعم اتخاذ القرارات الاستراتيجية.", "مساعدة العاملين المعرفيين في إنشاء ونشر المعرفة الجديدة وأتمتة أعمال المكتب.", "معالجة المعاملات اليومية الكبيرة.", "توفير تقارير ملخصة للإدارة الوسطى."] },
-        { q: "من أمثلة نظم أتمتة المكاتب (OAS):", o: ["نظام تخطيط موارد المؤسسة (ERP).", "معالجات النصوص والبريد الإلكتروني.", "نظام إدارة سلسلة التوريد (SCM).", "نظام إدارة علاقات العملاء (CRM)."] },
-        { q: "نظم المعلومات الإدارية (MIS) تخدم بشكل رئيسي:", o: ["الإدارة العليا.", "الإدارة الوسطى.", "العاملين في المستوى التشغيلي.", "العاملين المعرفيين."] },
-        { q: "المخرجات الرئيسية لنظم المعلومات الإدارية (MIS) هي:", o: ["قرارات غير روتينية.", "نماذج تحليل \"ماذا لو\".", "تقارير روتينية وملخصات.", "واجهات رسومية تفاعلية."] },
-        { q: "نظم دعم القرار (DSS) تساعد المدراء في اتخاذ قرارات:", o: ["روتينية ومتكررة.", "شبه مهيكلة وغير روتينية.", "تشغيلية بحتة.", "لا تتطلب بيانات خارجية."] },
-        { q: "خاصية تحليل \"ماذا لو\" (What-if analysis) توجد عادة في:", o: ["نظم معالجة المعاملات (TPS).", "نظم دعم القرار (DSS).", "نظم أتمتة المكاتب (OAS).", "نظم تخطيط موارد المؤسسة (ERP)."] },
-        { q: "نظم دعم الإدارة التنفيذية (ESS) مصممة لخدمة:", o: ["الإدارة الوسطى.", "مدراء الأقسام.", "الإدارة العليا (التنفيذيين).", "المشرفين التشغيليين."] },
-        { q: "الـ \"Digital Dashboard\" هو واجهة مستخدم شائعة في:", o: ["نظم معالجة المعاملات (TPS).", "نظم العمل المعرفي (KWS).", "نظم دعم الإدارة التنفيذية (ESS).", "نظم المعلومات الإدارية (MIS)."] },
-        { q: "نظم المعلومات التي تدعم وظيفة تحديد احتياجات العملاء وتطوير المنتجات والخدمات هي نظم:", o: ["التمويل والمحاسبة.", "المبيعات والتسويق.", "التصنيع والإنتاج.", "الموارد البشرية."] },
-        { q: "نظام تتبع طلبات العملاء (Order processing) هو جزء من نظم:", o: ["المبيعات والتسويق.", "التصنيع والإنتاج.", "الموارد البشرية.", "التمويل والمحاسبة."] },
-        { q: "نظم التحكم في الآلات (Machine control) والتصميم بمساعدة الحاسوب (CAD) هي جزء من نظم:", o: ["المبيعات والتسويق.", "التصنيع والإنتاج.", "التمويل والمحاسبة.", "الموارد البشرية."] },
-        { q: "نظم إدارة المحافظ الاستثمارية (Portfolio analysis) هي جزء من نظم:", o: ["المبيعات والتسويق.", "التصنيع والإنتاج.", "التمويل والمحاسبة.", "الموارد البشرية."] },
-        { q: "نظم تحليل التعويضات (Compensation analysis) وتخطيط المسار الوظيفي هي جزء من نظم:", o: ["المبيعات والتسويق.", "التصنيع والإنتاج.", "التمويل والمحاسبة.", "الموارد البشرية."] },
-        { q: "التطبيقات المؤسسية (Enterprise Applications) تهدف إلى:", o: ["دعم وظيفة واحدة فقط في المؤسسة.", "ربط وتنسيق العمليات عبر مختلف أجزاء المؤسسة.", "خدمة العملاء الخارجيين فقط.", "العمل بشكل مستقل عن بقية الأنظمة."] },
-        { q: "نظام تخطيط موارد المؤسسة (ERP) يهدف بشكل أساسي إلى:", o: ["إدارة العلاقة مع العملاء.", "إدارة العلاقة مع الموردين.", "دمج البيانات من العمليات الأساسية في نظام واحد مركزي.", "تحليل بيانات السوق."] },
-        { q: "من فوائد نظم تخطيط موارد المؤسسة (ERP):", o: ["زيادة تكاليف التشغيل.", "صعوبة الوصول إلى المعلومات.", "توفير رؤية شاملة ومتكاملة لعمليات المؤسسة.", "زيادة تكرار البيانات."] },
-        { q: "نظم إدارة سلسلة التوريد (SCM) تساعد المؤسسات على:", o: ["إدارة التفاعلات مع العملاء.", "إدارة تدفق المعلومات والمنتجات والخدمات من الموردين إلى العملاء.", "إدارة المعرفة داخل المؤسسة.", "أتمتة عمليات المكتب."] },
-        { q: "\"Upstream supply chain\" في نظم SCM تشير إلى العلاقة مع:", o: ["العملاء.", "الموزعين.", "الموردين.", "المنافسين."] },
-        { q: "\"Downstream supply chain\" في نظم SCM تشير إلى العلاقة مع:", o: ["موردي المواد الخام.", "الموزعين والعملاء.", "الأقسام الداخلية للمؤسسة.", "البنوك والمؤسسات المالية."] },
-        { q: "نظم إدارة علاقات العملاء (CRM) تركز على:", o: ["تحسين كفاءة الإنتاج.", "إدارة التفاعلات مع العملاء لزيادة رضاهم وولائهم.", "تخطيط موارد المؤسسة.", "إدارة المخزون."] },
-        { q: "من فوائد نظم إدارة علاقات العملاء (CRM):", o: ["زيادة تكاليف التسويق.", "انخفاض رضا العملاء.", "فهم أفضل لاحتياجات العملاء وتقديم خدمة أفضل لهم.", "تقليل التفاعل مع العملاء."] },
-        { q: "نظم إدارة المعرفة (KMS) تهدف إلى:", o: ["معالجة المعاملات المالية فقط.", "جمع، تخزين، توزيع، وتطبيق المعرفة والخبرة في المؤسسة.", "إدارة المخزون والموردين.", "تتبع طلبات العملاء."] },
-        { q: "مرحلة \"Acquiring knowledge\" في KMS تعني:", o: ["نشر المعرفة للموظفين.", "تطبيق المعرفة في حل المشكلات.", "الحصول على المعرفة من مصادر متنوعة داخلية وخارجية.", "تخزين المعرفة في قواعد بيانات."] },
-        { q: "الشبكة الداخلية (Intranet) هي:", o: ["شبكة عالمية مفتوحة للجميع.", "شبكة خاصة داخل المؤسسة تستخدم تقنيات الإنترنت.", "شبكة تربط المؤسسة بمورديها وعملائها بشكل آمن.", "شبكة لاسلكية عامة."] },
-        { q: "الشبكة الخارجية (Extranet) هي:", o: ["جزء من الإنترنت العام.", "امتداد للشبكة الداخلية (Intranet) لتشمل مستخدمين خارجيين مصرح لهم.", "نظام لتخزين الملفات الكبيرة.", "برنامج لمكافحة الفيروسات."] },
-        { q: "من هو المسؤول التنفيذي الأعلى عن نظم المعلومات في المؤسسة وغالباً ما يسمى (CIO)؟", o: ["مبرمج النظم.", "محلل النظم.", "مدير نظم المعلومات.", "رئيس قسم المعلومات (Chief Information Officer)."] },
-        { q: "تنظيم وظيفة نظم المعلومات بشكل \"مركزي\" (Centralized) يعني أن:", o: ["كل قسم لديه فريق نظم معلومات خاص به.", "قرارات نظم المعلومات تتخذ من قبل وحدة مركزية واحدة.", "لا يوجد قسم متخصص لنظم المعلومات.", "يتم الاعتماد على مصادر خارجية بالكامل."] },
-        { q: "تنظيم وظيفة نظم المعلومات بشكل \"لامركزي\" (Decentralized) يعني أن:", o: ["هناك وحدة نظم معلومات واحدة تتحكم في كل شيء.", "كل وحدة عمل أو قسم لديها قدر أكبر من التحكم في نظم المعلومات الخاصة بها.", "يتم تجاهل احتياجات الأقسام الفردية.", "يتم استخدام تقنيات قديمة فقط."] },
-        { q: "حوكمة تكنولوجيا المعلومات (IT Governance) تهتم بـ:", o: ["تطوير البرمجيات فقط.", "شراء الأجهزة فقط.", "ضمان أن استخدام تكنولوجيا المعلومات يتماشى مع أهداف واستراتيجيات المؤسسة.", "تدريب المستخدمين على البرامج."] },
-        { q: "من مكونات حوكمة تكنولوجيا المعلومات:", o: ["اختيار ألوان واجهة المستخدم.", "تحديد المخاطر ووضع ضوابط لها.", "عدد الموظفين في قسم تكنولوجيا المعلومات.", "سرعة اتصال الإنترنت."] },
-        { q: "أي من الأنظمة التالية يعتبر الأنسب لدعم اتخاذ القرارات المتعلقة بتحديد أسعار المنتجات بناءً على تحليل السوق والمنافسين؟", o: ["نظم معالجة المعاملات (TPS).", "نظم دعم القرار (DSS) لنظم المبيعات والتسويق.", "نظم أتمتة المكاتب (OAS).", "نظم التصنيع والإنتاج."] },
-        { q: "نظام يقوم بجمع بيانات المبيعات اليومية من نقاط البيع وتخزينها هو مثال على:", o: ["نظم دعم الإدارة التنفيذية (ESS).", "نظم معالجة المعاملات (TPS).", "نظم إدارة المعرفة (KMS).", "نظم دعم القرار (DSS)."] },
-        { q: "الهدف الرئيسي من ربط تطبيقات المؤسسة المختلفة مثل ERP, SCM, CRM هو:", o: ["زيادة تعقيد العمليات.", "تقليل كفاءة الموظفين.", "تحقيق التكامل وتدفق المعلومات بسلاسة عبر المؤسسة.", "فصل بيانات كل قسم عن الآخر."] },
-        { q: "\"العمليات الإدارية المتداخلة بين الوظائف\" (Cross-Functional Business Processes) تعني أنها:", o: ["تقتصر على قسم واحد.", "تشمل عدة أقسام وظيفية تعمل معاً.", "لا تحتاج إلى دعم من نظم المعلومات.", "تستخدم فقط من قبل الإدارة العليا."] },
-        { q: "ما هو الدور الأساسي لمحللي النظم (Systems Analysts) في قسم نظم المعلومات؟", o: ["كتابة الشيفرة البرمجية للأنظمة.", "ترجمة احتياجات العمل إلى متطلبات تقنية وتصميم النظم.", "إدارة قواعد البيانات.", "صيانة أجهزة الحاسوب."] },
-        { q: "عندما تستخدم شركة ما شبكة Extranet، فإنها عادة ما تسمح بالوصول إلى أجزاء من معلوماتها لـ:", o: ["الموظفين الداخليين فقط.", "الجمهور العام.", "الموردين والعملاء الرئيسيين الموثوق بهم.", "المنافسين."] },
-        { q: "أي من الأنظمة التالية يركز على تحسين التخطيط وجدولة الإنتاج وتقليل تكاليف المخزون؟", o: ["نظم إدارة علاقات العملاء (CRM).", "نظم إدارة سلسلة التوريد (SCM) مع التركيز على الإنتاج.", "نظم الموارد البشرية (HR Systems).", "نظم دعم الإدارة التنفيذية (ESS)."] },
-        { q: "في أي مستوى إداري يتم استخدام نظم المعلومات الإدارية (MIS) بشكل أساسي؟", o: ["المستوى الاستراتيجي.", "المستوى المعرفي.", "المستوى الإداري (الوسطى).", "المستوى التشغيلي."] },
-        { q: "نظام يهدف إلى مساعدة المدراء في الإجابة على أسئلة مثل \"ماذا سيحدث للعائد إذا زادت المبيعات بنسبة 10%؟\" هو:", o: ["نظام معالجة المعاملات (TPS).", "نظام دعم القرار (DSS).", "نظام معلومات إداري (MIS).", "نظام العمل المكتبي (OAS)."] },
-        { q: "المعلومات التي يوفرها نظام دعم الإدارة التنفيذية (ESS) تكون عادة:", o: ["تفصيلية للغاية وروتينية.", "ملخصة وعالية المستوى وغالباً ما تكون رسومية.", "تركز على العمليات الداخلية اليومية فقط.", "مخصصة للموظفين في المستوى التشغيلي."] },
-        { q: "عند تصميم نظم المعلومات لربط المؤسسة، أي من التالي ليس من الأنواع الرئيسية لهذه النظم؟", o: ["نظم تخطيط موارد المؤسسة (ERP).", "نظم إدارة سلسلة التوريد (SCM).", "نظم معالجة النصوص (Word Processing Systems).", "نظم إدارة علاقات العملاء (CRM)."] },
-        { q: "إذا أرادت شركة ما تحسين عملية إدارة طلبات الشراء من الموردين وتتبع الشحنات، فأي نظام سيكون الأنسب؟", o: ["نظام إدارة المعرفة (KMS).", "نظام إدارة سلسلة التوريد (SCM).", "نظام دعم الإدارة التنفيذية (ESS).", "نظام الموارد البشرية (HR System)."] },
-        { q: "\"التكامل\" هو مفهوم أساسي في أي من الأنظمة التالية؟", o: ["نظم معالجة النصوص.", "نظم تخطيط موارد المؤسسة (ERP).", "جداول البيانات المستقلة.", "برامج العروض التقديمية."] },
-        { q: "الاستراتيجية التي تركز على مواءمة تكنولوجيا المعلومات مع أهداف العمل الشاملة هي جزء من:", o: ["إدارة قواعد البيانات.", "تطوير البرمجيات.", "حوكمة تكنولوجيا المعلومات (IT Governance).", "صيانة الأجهزة."] }
-    ];
+    <!-- To change the background color of the footer, modify 'bg-gray-800' below -->
+    <footer class="bg-gray-800 text-white text-center py-4">
+        <p>Prepared by Qais Jazi</p>
+    </footer>
 
-    const correctAnswers = [
-        'ب', 'ج', 'ب', 'ب', 'ج', 'ب', 'ب', 'ب', 'ب', 'ج',
-        'ب', 'ب', 'ج', 'ج', 'ب', 'أ', 'ب', 'ج', 'د', 'ب',
-        'ج', 'ج', 'ب', 'ج', 'ب', 'ب', 'ج', 'ب', 'ج', 'ب',
-        'ب', 'د', 'ب', 'ب', 'ج', 'ب', 'ب', 'ب', 'ج', 'ب',
-        'ب', 'ج', 'ب', 'ج', 'ب', 'ب', 'ج', 'ب', 'ب', 'ج'
-    ];
+    <script>
+        // API Configuration
+        // IMPORTANT: Place your Google Gemini API key here
+        const YOUR_API_KEY = "YOUR_API_KEY_HERE";
 
-    const optionLetters = ['أ', 'ب', 'ج', 'د'];
-    let studentName = "";
+        // Variables
+        let scheduleData = [];
+        let countdownInterval;
+        let nextLecture = null;
+        let notified10Min = false;
+        let notifiedStart = false;
 
-    // Function to start the exam
-    function startExam() {
-        studentName = document.getElementById('studentName').value.trim();
-        if (studentName === "") {
-            alert("يرجى إدخال اسمك لبدء الامتحان.");
-            return;
+        const daysMap = {
+            "sunday": 0, "monday": 1, "tuesday": 2, "wednesday": 3,
+            "thursday": 4, "friday": 5, "saturday": 6
+        };
+
+        // Request Notification Permission
+        if ("Notification" in window) {
+            Notification.requestPermission();
         }
 
-        document.getElementById('welcome-screen').style.display = 'none';
-        document.getElementById('exam-screen').style.display = 'block';
-        renderQuestions();
-    }
+        document.getElementById('pdfUpload').addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
 
-    // Function to render questions inside the form
-    function renderQuestions() {
-        const examForm = document.getElementById('examForm');
-        let questionsHTML = '';
-        questions.forEach((item, index) => {
-            questionsHTML += `<div class="question-container" id="q-container-${index + 1}">`;
-            questionsHTML += `<p>${index + 1}. ${item.q}</p>`;
-            item.o.forEach((option, optionIndex) => {
-                const letter = optionLetters[optionIndex];
-                questionsHTML += `
-                    <div class="option-div">
-                        <input type="radio" id="q${index + 1}${letter}" name="q${index + 1}" value="${letter}" onchange="updateProgress()">
-                        <label for="q${index + 1}${letter}">${letter}) ${option}</label>
-                    </div>`;
-            });
-            questionsHTML += `<div id="feedback-${index + 1}" class="feedback-text"></div></div>`;
+            const statusEl = document.getElementById('status');
+            statusEl.classList.remove('hidden');
+            statusEl.innerText = "Extracting text from PDF...";
+
+            try {
+                const text = await extractTextFromPDF(file);
+                statusEl.innerText = "Analyzing schedule with AI...";
+
+                const data = await analyzeWithGemini(text);
+                scheduleData = data;
+
+                statusEl.innerText = "Schedule loaded successfully!";
+                setTimeout(() => statusEl.classList.add('hidden'), 3000);
+
+                findNextLecture();
+            } catch (error) {
+                console.error(error);
+                statusEl.innerText = "Error: " + error.message;
+            }
         });
-        // Insert questions before the submit button
-        const submitBtn = examForm.querySelector('.btn');
-        examForm.innerHTML = questionsHTML + submitBtn.outerHTML;
-    }
 
-    // Function to update progress bar
-    function updateProgress() {
-        const totalQuestions = questions.length;
-        let answeredQuestions = 0;
-        for (let i = 1; i <= totalQuestions; i++) {
-            if (document.querySelector(`input[name="q${i}"]:checked`)) {
-                answeredQuestions++;
+        async function extractTextFromPDF(file) {
+            const arrayBuffer = await file.arrayBuffer();
+            const pdf = await pdfjsLib.getDocument(arrayBuffer).promise;
+            let fullText = '';
+            for (let i = 1; i <= pdf.numPages; i++) {
+                const page = await pdf.getPage(i);
+                const textContent = await page.getTextContent();
+                fullText += textContent.items.map(item => item.str).join(' ') + '\n';
             }
+            return fullText;
         }
-        const progressPercentage = (answeredQuestions / totalQuestions) * 100;
-        document.getElementById('progress').style.width = progressPercentage + '%';
-    }
 
-    // Function to calculate score and show results
-    function calculateScore() {
-        let score = 0;
-        const totalQuestions = questions.length;
+        async function analyzeWithGemini(text) {
+            if (YOUR_API_KEY === "YOUR_API_KEY_HERE") {
+                throw new Error("Please set YOUR_API_KEY in the code first.");
+            }
 
-        for (let i = 0; i < totalQuestions; i++) {
-            const qContainer = document.getElementById(`q-container-${i + 1}`);
-            const feedbackDiv = document.getElementById(`feedback-${i + 1}`);
-            const radios = document.getElementsByName(`q${i + 1}`);
-            let userAnswer = null;
+            const prompt = `
+            You are a data extraction assistant. The user will provide text extracted from a university schedule PDF.
+            Extract all the lectures. For each lecture, return an object with the following keys exactly:
+            - "Subject_Name" (string, the name of the subject)
+            - "Day_of_Week" (string, the day of the week in English ONLY, e.g., "Sunday", "Monday")
+            - "Start_Time" (string, the start time in 24-hour format exactly "HH:MM", e.g., "08:30", "14:00")
 
-            radios.forEach(radio => {
-                if (radio.checked) {
-                    userAnswer = radio.value;
-                }
+            Return ONLY a valid JSON array of these objects. Do not include markdown formatting like \\`\\`\\`json.
+
+            Text:
+            ${text}
+            `;
+
+            const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${YOUR_API_KEY}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    contents: [{ parts: [{ text: prompt }] }]
+                })
             });
 
-            qContainer.classList.remove('correct', 'incorrect');
-            feedbackDiv.innerHTML = '';
-            
-            const correctAnswer = correctAnswers[i];
+            if (!response.ok) {
+                throw new Error("Failed to fetch from Gemini API");
+            }
 
-            if (userAnswer === correctAnswer) {
-                score++;
-                qContainer.classList.add('correct');
-                feedbackDiv.innerHTML = `<span class="correct-answer-text"><span class="icon">✔</span> إجابة صحيحة!</span>`;
-            } else {
-                qContainer.classList.add('incorrect');
-                let feedback = `<span class="user-answer-text"><span class="icon">✖</span> إجابتك الخاطئة: (${userAnswer || 'لم تجب'})</span><br>`;
-                feedback += `<span class="correct-answer-text">الإجابة الصحيحة هي: ${correctAnswer}</span>`;
-                feedbackDiv.innerHTML = feedback;
+            const result = await response.json();
+            let jsonText = result.candidates[0].content.parts[0].text;
+
+            // Clean markdown if AI included it
+            jsonText = jsonText.replace(/\`\`\`json/gi, '').replace(/\`\`\`/gi, '').trim();
+
+            return JSON.parse(jsonText);
+        }
+
+        function getNextLectureDate(dayStr, timeStr) {
+            const dayOfWeek = daysMap[dayStr.toLowerCase()];
+            const [hours, minutes] = timeStr.split(':').map(Number);
+
+            const now = new Date();
+            const result = new Date(now);
+            result.setHours(hours, minutes, 0, 0);
+
+            let dayDiff = dayOfWeek - now.getDay();
+            if (dayDiff < 0 || (dayDiff === 0 && result <= now)) {
+                dayDiff += 7;
+            }
+
+            result.setDate(result.getDate() + dayDiff);
+            return result;
+        }
+
+        function findNextLecture() {
+            if (!scheduleData || scheduleData.length === 0) return;
+
+            const now = new Date();
+            let upcoming = scheduleData.map(lecture => {
+                return {
+                    ...lecture,
+                    dateObj: getNextLectureDate(lecture.Day_of_Week, lecture.Start_Time)
+                };
+            });
+
+            upcoming.sort((a, b) => a.dateObj - b.dateObj);
+            nextLecture = upcoming[0];
+
+            notified10Min = false;
+            notifiedStart = false;
+
+            document.getElementById('nextLectureCard').classList.remove('hidden');
+            document.getElementById('subjectName').innerText = nextLecture.Subject_Name;
+            document.getElementById('lectureTime').innerText = `${nextLecture.Day_of_Week} at ${nextLecture.Start_Time}`;
+
+            if (countdownInterval) clearInterval(countdownInterval);
+            countdownInterval = setInterval(updateCountdown, 1000);
+            updateCountdown();
+        }
+
+        function updateCountdown() {
+            if (!nextLecture) return;
+
+            const now = new Date();
+            const diff = nextLecture.dateObj - now;
+
+            if (diff <= 0) {
+                document.getElementById('countdown').innerText = "00:00:00";
+                if (!notifiedStart) {
+                    sendNotification("Lecture Started!", `${nextLecture.Subject_Name} is starting now.`);
+                    notifiedStart = true;
+                    setTimeout(findNextLecture, 60000); // Recalculate after 1 min
+                }
+                return;
+            }
+
+            const totalSeconds = Math.floor(diff / 1000);
+            const hours = Math.floor(totalSeconds / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+
+            document.getElementById('countdown').innerText =
+                `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+            if (totalSeconds <= 600 && !notified10Min) {
+                sendNotification("Lecture Starting Soon!", `${nextLecture.Subject_Name} starts in 10 minutes.`);
+                notified10Min = true;
             }
         }
 
-        const resultDiv = document.getElementById('result');
-        const percentage = (score / totalQuestions) * 100;
-        
-        let resultMessage = (percentage >= 50) ? '🎉 أحسنت! نتيجة رائعة. 🎉' : '😕 حظاً أوفر في المرة القادمة. 😕';
-
-        resultDiv.innerHTML = `
-            <h2>${resultMessage}</h2>
-            <p>الطالب: ${studentName}</p>
-            <p>الدرجة النهائية: ${score} من ${totalQuestions}</p>
-            <p>النسبة المئوية: ${percentage.toFixed(2)}%</p>
-        `;
-        resultDiv.style.display = 'block';
-        if(percentage >= 50){
-            resultDiv.style.backgroundColor = '#e7f9e7';
-            resultDiv.style.color = 'var(--success-color)';
-        } else {
-            resultDiv.style.backgroundColor = '#fbe9e9';
-            resultDiv.style.color = 'var(--danger-color)';
+        function sendNotification(title, body) {
+            if (Notification.permission === "granted") {
+                new Notification(title, { body });
+            }
         }
-        
-        resultDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-</script>
-
+    </script>
 </body>
 </html>
