@@ -1,0 +1,3 @@
+## 2024-05-24 - Wrap single-input form fields in <form> to enable Enter key submission
+**Learning:** Single-input interactive screens often break the 'Enter' key submission if they lack `<form>` wrappers, forcing users to click a button. Relying on custom `alert()` prompts for simple validation is intrusive and unhelpful for keyboard/screen reader users.
+**Action:** Always wrap interactive input groups in semantic `<form>` tags, add the `required` attribute for native HTML5 validation, and use `onsubmit` to trigger actions with `event.preventDefault()` to improve both keyboard accessibility and user flow.
