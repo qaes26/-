@@ -1,0 +1,3 @@
+## 2024-05-24 - Native Form Validation for Single Inputs
+**Learning:** For interactive single-input fields, custom JS `alert()` prompts combined with basic button clicks create a disjointed and inaccessible experience (no 'Enter' key submission, screen-reader hostile).
+**Action:** Always wrap single-input interactive fields in semantic `<form>` tags, utilize native HTML5 validation (e.g., `required` attribute), and handle submission via `onsubmit` with `event.preventDefault()`. This inherently provides native 'Enter' key support, better accessibility, and cleaner UX without relying on custom alert dialogs.
