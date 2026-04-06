@@ -1,0 +1,3 @@
+## 2024-05-24 - Semantic Form Submissions & Native Validation
+**Learning:** Using a custom JavaScript `alert()` for simple text input validation breaks keyboard accessibility by preventing native "Enter" key submissions and creating a jarring, blocking modal experience.
+**Action:** Always wrap interactive inputs in a `<form>` element with an `onsubmit="event.preventDefault()"` handler. Replace custom JS checks with native HTML5 validation attributes (`required`, `pattern=".*\S+.*"`, `title`) to enable native browser validation tooltips and preserve seamless keyboard submission capabilities.
