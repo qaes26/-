@@ -1,0 +1,3 @@
+## 2024-04-08 - Native HTML5 Form Validation vs Custom JS Alerts
+**Learning:** For interactive single-input fields like a "Welcome/Name" screen, using native semantic `<form>` tags combined with `required` and `pattern=".*\S+.*"` provides a much better accessible experience than custom JS `alert()` prompts. It natively enables "Enter" key submissions and screen readers interpret the constraints immediately without waiting for form submission and a generic, disruptive alert dialog.
+**Action:** Always prefer wrapping single interactive inputs in a `<form>` element to inherit native browser behaviors and validations before reaching for JavaScript listeners.
