@@ -1,0 +1,3 @@
+## 2024-04-13 - Enter Key Form Submission and Native Validation
+**Learning:** Single-input UI components without a surrounding `<form>` block users from using the 'Enter' key to submit, degrading usability. Furthermore, JS `alert()` validation completely blocks the main thread and ignores screen reader native validation cues.
+**Action:** Always wrap logical input sections in a semantic `<form>` with an `onsubmit` event listener (using `event.preventDefault()`). This natively handles 'Enter' key submissions and unlocks HTML5 native form validation (`required`, `pattern`). When adding visual indicators like a red asterisk `*`, ensure they have `aria-hidden="true"` so screen readers rely on the semantic `required` attribute instead.
