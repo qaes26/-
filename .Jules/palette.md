@@ -1,0 +1,3 @@
+## 2024-03-21 - [Native Form Validation vs. Custom JS Alerts]
+**Learning:** In simple JS-driven interactions, replacing custom `alert()` validation with native HTML5 form validation (using `<form>`, `required`, `pattern`, and `title`) improves accessibility, correctly focuses the invalid field for screen readers, and natively enables "Enter" key submissions without needing custom keyboard event listeners. Adding `pattern=".*\S+.*"` specifically prevents users from submitting forms containing only whitespace.
+**Action:** Use native HTML5 `<form>` wrappers and validation attributes (`required`, `pattern`, `title`) as a first resort instead of custom JavaScript logic and `alert()` prompts for text input validation.
