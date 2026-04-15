@@ -1,0 +1,3 @@
+## 2024-06-25 - Enable "Enter" key form submission
+**Learning:** In a single-input page (like a welcome/name screen), users intuitively expect to press "Enter" to submit. Relying on custom Javascript with a standalone input and a click-only button breaks this expectation.
+**Action:** Always wrap interactive single-input fields in semantic `<form>` tags with an `onsubmit` handler (using `event.preventDefault()`) and utilize native HTML5 validation (e.g., `required`, `pattern`, `title`). This natively enables "Enter" key submissions and provides better accessibility compared to custom JS `alert()` prompts.
