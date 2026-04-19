@@ -1,0 +1,3 @@
+## 2024-12-07 - Replace custom JS alert with native HTML5 form validation
+**Learning:** Using JS `alert()` for single-input form validation creates a disruptive and inaccessible experience. It doesn't guide the user directly to the problem area well, prevents the user from utilizing native "Enter" key submissions, and provides less context to screen readers compared to standard validation.
+**Action:** Always wrap interactive single-input fields in semantic `<form>` tags with an `onsubmit` handler (using `event.preventDefault()`) and utilize native HTML5 validation (like `required` and `pattern='.*\S+.*'`) to natively enable 'Enter' key submissions and provide accessible, contextual error tooltips.
