@@ -1,0 +1,3 @@
+## 2024-11-20 - Replacing JS alerts with native HTML5 Form Validation
+**Learning:** Using `alert()` for form validation is disruptive and prevents native browser behaviors like "Enter to submit". Wrapping inputs in semantic `<form>` tags with native validation (`required`, `pattern`) significantly improves the UX and accessibility of single-input forms.
+**Action:** Always wrap interactive single-input fields in semantic `<form>` tags with an `onsubmit` handler (using `event.preventDefault()`) and utilize native HTML5 validation (e.g., `required` attribute) instead of custom JS `alert()` prompts. Add visual `*` indicators wrapped in `aria-hidden` to accompany the validation.
