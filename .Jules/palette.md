@@ -1,0 +1,3 @@
+## 2024-05-15 - Improve Form Accessibility and Validation
+**Learning:** Single input fields utilizing custom JavaScript `alert()` validation block submissions, suffer from accessibility issues, and do not natively support the "Enter" key for submission. By replacing it with native HTML5 form validation (using `required` and `pattern` attributes inside a semantic `<form>`), the browser natively provides localized feedback bubbles and allows "Enter" key usage seamlessly.
+**Action:** Always wrap interactive fields, particularly single inputs, within semantic `<form>` tags. Use native validation attributes like `required` and `pattern` before relying on custom JS validation and ensure `onsubmit` handlers call `event.preventDefault()`.
