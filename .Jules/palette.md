@@ -1,0 +1,3 @@
+## 2026-05-08 - Native Form Validation for Improved UX
+**Learning:** Replacing custom JS alert prompts with semantic HTML5 `<form>` wrappers and native validation attributes (`required`, `pattern`) significantly improves the micro-UX of interactive inputs. It enables native browser validation bubbles, provides immediate visual feedback, and inherently supports "Enter" key submissions, offering better accessibility and intuitive interaction than custom key listeners.
+**Action:** When working with single-input fields like name prompts, prefer wrapping them in a semantic `<form>` with an `onsubmit` handler (using `event.preventDefault()`) and utilizing native HTML5 validation over custom JS prompts or manual key event handling.
