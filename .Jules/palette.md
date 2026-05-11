@@ -1,0 +1,3 @@
+## 2024-10-24 - Semantic Form Validation for "Enter" Key Support
+**Learning:** Replacing custom JavaScript input validation (`alert()`) with semantic `<form>` tags and native HTML5 validation attributes (`required`, `pattern`) natively supports "Enter" key submission and improves accessibility by keeping the user focused on the field rather than interrupting them with a native browser dialog.
+**Action:** When creating single-input interactive sections (like a welcome screen), wrap them in a `<form>` and handle submission via `onsubmit="event.preventDefault()"`. Add native validation combined with visual required indicators (`aria-hidden="true"`).
