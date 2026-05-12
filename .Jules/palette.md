@@ -1,0 +1,3 @@
+## 2024-06-25 - HTML5 Native Validation over JS Alerts
+**Learning:** Native HTML5 form validation (`required`, `pattern`) combined with wrapping inputs in a `<form>` provides a much better user experience than custom JavaScript `alert()` prompts, especially because it natively enables "Enter" key submissions and screen reader announcements.
+**Action:** Always wrap interactive single-input fields in semantic `<form>` tags and utilize native HTML5 validation instead of custom JS alerts or key listeners.
