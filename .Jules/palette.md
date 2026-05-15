@@ -1,0 +1,3 @@
+## 2024-03-24 - Enable Semantic Forms and Native Validation
+**Learning:** In simple single-input welcome screens, users naturally expect to press the 'Enter' key to continue. Using plain divs and JavaScript `alert()` popups for validation breaks this expected interaction pattern and creates accessibility barriers for screen reader users by removing semantic form context and trapping focus in native dialogs.
+**Action:** Always wrap interactive inputs in a semantic `<form>` with `onsubmit` handled via `event.preventDefault()`. Combine this with native HTML5 validation attributes (`required`, `pattern='.*\S+.*'`, `title`) to automatically get robust validation, tooltips, and seamless 'Enter' key submission without writing custom JS key listeners or alerts.
