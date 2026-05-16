@@ -1,0 +1,3 @@
+## 2024-05-24 - Semantic Form Submissions Replace JS Alerts
+**Learning:** Wrapping interactive single-input fields in semantic `<form>` tags and using native HTML5 validation (`required`, `pattern`) provides significantly better accessibility and user flow (like native "Enter" key submission) compared to custom JavaScript `alert()` prompts. Native validation bubbles intercept submissions without requiring custom event listeners for keyboard support.
+**Action:** Always wrap user inputs in `<form>` tags and utilize native HTML attributes before resorting to custom JavaScript validation and alerts.
