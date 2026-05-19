@@ -1,0 +1,3 @@
+## 2024-03-20 - HTML5 Validation Over JS Alerts
+**Learning:** Using JavaScript `alert()` for simple form validation creates an intrusive, screen-reader hostile experience that breaks the natural flow.
+**Action:** Always wrap single-input forms in a semantic `<form>` tag and use native HTML5 validation (`required`, `pattern`) to handle empty submissions gracefully. This enables "Enter" key submission natively, improves keyboard accessibility, and avoids blocking the browser's main thread.
