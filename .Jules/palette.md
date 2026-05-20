@@ -1,0 +1,3 @@
+## 2024-05-20 - Semantic Form Validation
+**Learning:** For simple text input interactions, wrapping the input in a semantic `<form>` element and utilizing native HTML5 validation attributes (`required`, `pattern=".*\S+.*"`) provides a more robust and accessible experience than custom JavaScript `alert()` dialogs. It natively handles "Enter" key submissions and screen reader announcements.
+**Action:** Always prefer native HTML5 form validation for single-input fields over custom JS alerts. Ensure the form has an `onsubmit` handler calling `event.preventDefault()` to manage the interaction state correctly.
