@@ -213,12 +213,14 @@
             </p>
              <p class="student-presenter">تقديم الطالب: قيس طلال الجازي</p>
             
-            <div class="input-group">
-                <label for="studentName">اسم المتقدم للامتحان</label>
-                <input type="text" id="studentName" placeholder="اكتب اسمك هنا...">
-            </div>
+            <form id="welcomeForm" onsubmit="startExam(event)">
+                <div class="input-group">
+                    <label for="studentName">اسم المتقدم للامتحان <span aria-hidden="true" style="color: var(--danger-color); margin-right: 5px;">*</span></label>
+                    <input type="text" id="studentName" placeholder="اكتب اسمك هنا..." required pattern=".*\S+.*" title="يرجى إدخال اسم صحيح">
+                </div>
 
-            <button onclick="startExam()" class="btn">بدء الامتحان</button>
+                <button type="submit" class="btn">بدء الامتحان</button>
+            </form>
         </div>
 
         <div id="exam-screen">
@@ -300,12 +302,11 @@
     let studentName = "";
 
     // Function to start the exam
-    function startExam() {
-        studentName = document.getElementById('studentName').value.trim();
-        if (studentName === "") {
-            alert("يرجى إدخال اسمك لبدء الامتحان.");
-            return;
+    function startExam(event) {
+        if (event) {
+            event.preventDefault();
         }
+        studentName = document.getElementById('studentName').value.trim();
 
         document.getElementById('welcome-screen').style.display = 'none';
         document.getElementById('exam-screen').style.display = 'block';
