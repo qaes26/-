@@ -1,0 +1,3 @@
+## 2024-03-24 - Semantic Form Validation & Keyboard Access
+**Learning:** Replacing custom JavaScript `alert()` validation with a semantic HTML `<form>` block and the native `required` attribute drastically improves accessibility and UX. It inherently provides 'Enter' key submission support and prevents screen-reader-blocking native dialogs while displaying localized, inline validation feedback.
+**Action:** Always wrap interactive single-input fields in semantic `<form>` tags with an `onsubmit` handler (using `event.preventDefault()`) and utilize native HTML5 validation rather than relying on custom JS `alert()` prompts or custom key listeners.
