@@ -1,0 +1,3 @@
+## 2024-05-24 - Native Form Validation & ARIA Live Regions
+**Learning:** Native HTML5 validation (`required pattern=".*\S+.*"`) prevents whitespace-only submissions and handles empty states better than custom JS `alert()` prompts, natively supporting 'Enter' key submissions when wrapped in a `<form>`. Additionally, dynamically updated status/result containers (like `#result`) need `aria-live="polite"` so screen readers announce the newly inserted content.
+**Action:** When creating single-input interactive states, always wrap them in semantic `<form>` tags to leverage native validation and keyboard submissions. For containers receiving dynamic feedback (errors, success messages, scores), proactively append `aria-live` attributes to maintain accessibility.
