@@ -1,0 +1,3 @@
+## 2024-06-02 - Replacing JS Validation with HTML5 Form Constraints
+**Learning:** Native HTML5 form validation (using `required`, `pattern`, etc., within a `<form>`) provides a significantly better user experience than custom JavaScript `alert()` dialogs, especially for screen readers and keyboard users (enables native "Enter" to submit). Validation bubbles can intercept test scripts unless explicitly checked.
+**Action:** Default to semantic HTML forms and native constraints for simple validations before resorting to custom JavaScript logic. Ensure Playwright tests verify the prevention of default behavior by checking if the UI transitions or remains blocked.
