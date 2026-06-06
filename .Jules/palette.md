@@ -1,0 +1,3 @@
+## 2024-05-15 - Improve form validation intercepting Enter key
+**Learning:** In a single-input interface, wrapping the input and button in a semantic `<form>` and relying on native HTML5 validation (`required`, `pattern`) provides better accessibility and cleanly blocks empty submissions natively, preventing the need for custom JavaScript `alert()` dialogs that can trap focus or feel jarring.
+**Action:** When adding validation to simple single-input screens, use native HTML5 form features and `onsubmit="function(event)"` instead of relying on manual `onclick` checks and `alert()` popups.
