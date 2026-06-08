@@ -1,0 +1,3 @@
+## 2024-06-08 - Use HTML5 Native Validation Over JS Alerts for Accessibility
+**Learning:** Using JavaScript `alert()` for form validation intercepts user flow abruptly and can block execution, negatively impacting accessibility and automated screen readers. Moreover, custom single-input solutions often fail to handle standard behaviors like submitting with the "Enter" key.
+**Action:** Always wrap interactive fields in semantic `<form>` tags, utilize the `onsubmit` event (with `event.preventDefault()`), and rely on native HTML5 validation attributes (`required`, `pattern`, etc.) to provide integrated, accessible feedback and robust keyboard navigation.
