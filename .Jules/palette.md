@@ -1,0 +1,3 @@
+## 2024-05-24 - Replace JS Alert Validation with Native HTML5 Forms
+**Learning:** In the exam app, single-input fields like the welcome screen used custom JS `alert()` for validation. This interrupts the user flow and prevents users from submitting the form by pressing the "Enter" key, which is a key keyboard accessibility feature.
+**Action:** Wrap interactive single-input fields in semantic `<form>` tags with an `onsubmit` handler (`event.preventDefault()`). Utilize native HTML5 validation (e.g., `required` combined with `pattern=".*\S+.*"` to prevent whitespace-only submissions). This natively enables "Enter" key submissions and provides better screen reader accessibility and inline feedback.
