@@ -1,0 +1,3 @@
+## 2024-06-10 - Native Form Validation
+**Learning:** Using semantic forms with `required` and `pattern` attributes for interactive input fields provides superior accessibility and robust native feedback compared to custom JS `alert()` prompts. It seamlessly enables the "Enter" key for submission, improving usability on simple single-input pages.
+**Action:** When evaluating forms, ensure all single interactive inputs are wrapped in a `<form>` element utilizing native HTML5 validation and block custom JS intercepts (like alerts) that prevent standard browser validation bubbles from appearing.
