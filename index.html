@@ -55,7 +55,7 @@
             color: var(--secondary-color);
             line-height: 1.7;
         }
-        
+
         #welcome-screen .student-presenter {
              font-weight: bold;
              color: var(--dark-color);
@@ -124,7 +124,7 @@
             border-radius: 10px;
             transition: width 0.5s ease-in-out;
         }
-        
+
         .question-container {
             margin-bottom: 25px;
             padding: 25px;
@@ -148,7 +148,7 @@
             font-size: 1.1em;
             cursor: pointer;
         }
-        
+
         .option-div {
             padding: 5px 0;
         }
@@ -184,16 +184,16 @@
             font-weight: bold;
             font-size: 1.1em;
         }
-        
+
         .feedback-text .icon {
             margin-left: 8px;
             font-size: 1.2em;
         }
-        
+
         .correct-answer-text {
             color: var(--success-color);
         }
-        
+
         .user-answer-text {
             color: var(--danger-color);
         }
@@ -203,7 +203,7 @@
 <body>
 
     <div class="container">
-        <div id="welcome-screen">
+        <form id="welcome-screen" onsubmit="startExam(event)">
             <h1>امتحان محوسب</h1>
             <h3>الفصل الثالث: نظم المعلومات الإدارية والعمليات الإدارية</h3>
             <p class="intro-text">
@@ -212,22 +212,22 @@
                 يرجى إدخال اسمك ثم الضغط على "بدء الامتحان". أتمنى لك كل التوفيق.
             </p>
              <p class="student-presenter">تقديم الطالب: قيس طلال الجازي</p>
-            
+
             <div class="input-group">
-                <label for="studentName">اسم المتقدم للامتحان</label>
-                <input type="text" id="studentName" placeholder="اكتب اسمك هنا...">
+                <label for="studentName">اسم المتقدم للامتحان <span aria-hidden="true" style="color: var(--danger-color); margin-right: 5px;">*</span></label>
+                <input type="text" id="studentName" placeholder="اكتب اسمك هنا..." required pattern=".*\S+.*" title="يرجى إدخال اسمك للبدء">
             </div>
 
-            <button onclick="startExam()" class="btn">بدء الامتحان</button>
-        </div>
+            <button type="submit" class="btn">بدء الامتحان</button>
+        </form>
 
         <div id="exam-screen">
             <div id="progress-bar">
                 <div id="progress"></div>
             </div>
 
-            <div id="result"></div>
-            
+            <div id="result" aria-live="polite"></div>
+
             <form id="examForm" onsubmit="return false;">
                 <button type="button" onclick="calculateScore()" class="btn">عرض النتيجة والتصحيح</button>
             </form>
@@ -300,12 +300,9 @@
     let studentName = "";
 
     // Function to start the exam
-    function startExam() {
+    function startExam(event) {
+        event.preventDefault();
         studentName = document.getElementById('studentName').value.trim();
-        if (studentName === "") {
-            alert("يرجى إدخال اسمك لبدء الامتحان.");
-            return;
-        }
 
         document.getElementById('welcome-screen').style.display = 'none';
         document.getElementById('exam-screen').style.display = 'block';
@@ -366,7 +363,7 @@
 
             qContainer.classList.remove('correct', 'incorrect');
             feedbackDiv.innerHTML = '';
-            
+
             const correctAnswer = correctAnswers[i];
 
             if (userAnswer === correctAnswer) {
@@ -383,7 +380,7 @@
 
         const resultDiv = document.getElementById('result');
         const percentage = (score / totalQuestions) * 100;
-        
+
         let resultMessage = (percentage >= 50) ? '🎉 أحسنت! نتيجة رائعة. 🎉' : '😕 حظاً أوفر في المرة القادمة. 😕';
 
         resultDiv.innerHTML = `
@@ -400,7 +397,7 @@
             resultDiv.style.backgroundColor = '#fbe9e9';
             resultDiv.style.color = 'var(--danger-color)';
         }
-        
+
         resultDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 </script>
