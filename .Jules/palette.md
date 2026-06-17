@@ -1,0 +1,3 @@
+## 2026-06-17 - Improve Welcome Form Validation UX
+**Learning:** Custom JavaScript `alert()` dialogs for form validation block thread execution and create a jarring user experience, and lack native features like form submission via the "Enter" key.
+**Action:** Replaced `alert()` validation with native HTML5 form validation (wrapping inputs in a `<form>`, adding `required` and `pattern` attributes, and using `event.preventDefault()`). This provides immediate inline feedback, native accessibility, and allows users to submit the form using the "Enter" key.
