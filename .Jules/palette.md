@@ -1,0 +1,3 @@
+## 2024-05-24 - Semantic Form Validation
+**Learning:** Using custom JavaScript alerts (`alert()`) for validating single form inputs is poor UX. It pauses the browser, is inaccessible, prevents native browser behaviors (like "Enter" key to submit), and creates a jarring interruption.
+**Action:** Always wrap single interactive inputs in a semantic `<form>` with `onsubmit="event.preventDefault();"`. Utilize native HTML5 attributes like `required`, `pattern=".*\S+.*"`, and `title` for validation. This naturally enables "Enter" to submit, displays localized and accessible validation bubbles, and provides a much smoother, modern user experience.
