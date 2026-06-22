@@ -1,0 +1,3 @@
+## 2024-06-22 - Semantic Form Validation for Standalone Inputs
+**Learning:** Native HTML5 form validation (using `<form>`, `required`, `pattern`) combined with standard submit buttons provides a significantly more accessible and robust user experience than custom JS `alert()` logic for simple inputs. It inherently enables "Enter" key submission, which is a critical, expected keyboard interaction that JS alerts fail to provide elegantly.
+**Action:** Always wrap single-field interactions in a semantic `<form>` and rely on native browser validation attributes instead of writing custom JavaScript alert checks, utilizing `event.preventDefault()` in the handler to maintain single-page app behavior.
