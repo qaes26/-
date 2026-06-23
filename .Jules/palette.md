@@ -1,0 +1,3 @@
+## 2024-06-23 - Enable native HTML5 form validation for single-input views
+**Learning:** Utilizing custom JavaScript `alert()` dialogs to validate a single-input interactive "login" or "welcome" screen impedes users from quickly navigating by hitting "Enter", an expected behavior. Native form validation via standard `<form>` tags improves keyboard accessibility implicitly.
+**Action:** When evaluating custom javascript logic around input, check to see if wrapping interactive single-input fields in semantic `<form>` tags and using standard browser attributes like `required` combined with a `pattern` to prevent only whitespace characters improves both accessibility and standard "Enter" key submissions.
