@@ -1,0 +1,3 @@
+## 2024-03-01 - Enhance Form Validation UX
+**Learning:** Native `alert()` dialogs for form validation block execution and provide poor UX, whereas HTML5 form validation (using `<form>`, `required`, and pattern matching) intercepts submissions smoothly, provides semantic error tooltips (`title`), natively supports 'Enter' key submissions, and greatly improves both usability and accessibility.
+**Action:** Always wrap interactive single-input fields in semantic `<form>` tags and utilize native HTML5 validation instead of relying on custom JS `alert()` prompts.
