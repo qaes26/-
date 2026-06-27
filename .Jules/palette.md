@@ -1,0 +1,3 @@
+## 2024-03-24 - Native HTML5 Form Validation and Enter Key Submission
+**Learning:** Single input fields without a `<form>` wrapper require custom JavaScript to handle 'Enter' key submissions and validation. This is less accessible and often results in custom `alert()` prompts which intercept screen readers and create a poor user experience.
+**Action:** Always wrap interactive inputs in semantic `<form>` tags with an `onsubmit` handler. Use native HTML5 validation attributes (`required`, `pattern`, `title`) to automatically handle 'Enter' key submission and provide accessible, localized validation bubbles without custom JS prompts.
