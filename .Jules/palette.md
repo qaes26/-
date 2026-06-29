@@ -1,0 +1,3 @@
+## 2024-05-24 - Enhance Welcome Screen Form Validation
+**Learning:** Custom JavaScript `alert()` dialogs for form validation block the main thread, can be disruptive to the user flow, and lack proper semantic associations for screen readers. Using native HTML5 form validation (with `<form>`, `required`, and `pattern`) is more robust, supports 'Enter' key submission natively, and provides accessible, inline feedback that integrates seamlessly with browser accessibility APIs.
+**Action:** Always wrap interactive inputs in a semantic `<form>` and rely on HTML5 validation attributes (`required`, `pattern`) rather than custom JS alerts to improve accessibility, keyboard navigation (Enter to submit), and provide a more standard user experience.
