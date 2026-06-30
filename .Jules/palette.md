@@ -1,0 +1,3 @@
+## 2024-11-20 - Semantic Form Submission over JS Alerts
+**Learning:** Using semantic `<form>` tags with native HTML5 validation (like `required` and `pattern`) provides significantly better UX and accessibility for simple single-input entries compared to manual JS checks and `alert()` dialogs. It natively handles "Enter" key submissions, provides standardized tooltips across browsers, and avoids disruptive browser-level modal popups.
+**Action:** Always wrap input and button groups in a `<form>` element to leverage native key events (e.g., Enter to submit) and HTML5 validation attributes instead of managing validation states manually with JavaScript listeners and alerts.
