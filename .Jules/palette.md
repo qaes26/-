@@ -1,0 +1,3 @@
+## 2024-11-20 - HTML5 Form Validation and Keyboard Accessibility
+**Learning:** In forms containing a single text input where users naturally expect to press "Enter" to submit, relying on JavaScript `alert()` for validation combined with a click-only button breaks expectations and is inaccessible. Screen readers also handle native HTML5 validation bubbles more semantically than sudden JS alerts.
+**Action:** Always wrap single-input interactive elements in semantic `<form>` tags with `onsubmit="...; return false;"`. Use HTML5 attributes like `required` and `pattern=".*\S+.*"` instead of custom JS alerts to enable both native keyboard submission support and more accessible error handling.
