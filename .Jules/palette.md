@@ -1,0 +1,3 @@
+## 2024-05-24 - Semantic Form Submissions
+**Learning:** Using native HTML5 validation combined with semantic forms (and `onsubmit`) natively supports keyboard accessibility (Enter key submissions) and screen reader friendly validation, without custom JS alerts.
+**Action:** Use native `<form>` elements and native input validation attributes (`required`, `pattern`, `title`) instead of intercepting values with custom Javascript alerts, to natively support 'Enter' submissions and accessibility.
