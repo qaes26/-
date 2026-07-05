@@ -1,0 +1,3 @@
+## 2024-05-14 - Native Form Validation and Enter Key Submission
+**Learning:** Wrapping interactive single-input fields in semantic `<form>` tags with an `onsubmit` handler enables native "Enter" key submissions, and combining it with `required` and `pattern=".*\S+.*"` provides robust validation. This natively enables "Enter" key submissions and provides better accessibility compared to custom JS `alert()` prompts or key listeners.
+**Action:** When creating forms with single input fields, always wrap them in a semantic `<form>` tag with native HTML5 validation and an `onsubmit` handler that calls `event.preventDefault()` to prevent page refreshes.
