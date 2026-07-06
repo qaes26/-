@@ -1,0 +1,3 @@
+## 2024-11-20 - Replace JS alert validation with HTML5 Form validation
+**Learning:** This app used manual JS `alert()` validation for a single text input which blocked the execution thread, intercepted "Enter" key submits, and required a mouse click to dismiss.
+**Action:** Wrap interactive single-input fields in a semantic `<form>` with an `onsubmit` handler (using `event.preventDefault()`) and utilize native HTML5 validation (e.g. `required pattern=".*\S+.*"`). This natively enables "Enter" key submissions, prevents whitespace-only inputs, and provides built-in, accessible validation feedback via the browser, which is much better for UX than a blocking JS alert.
