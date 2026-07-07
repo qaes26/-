@@ -1,0 +1,3 @@
+## 2026-07-07 - Use Native HTML5 Validation for Single Input Forms
+**Learning:** Relying on native HTML5 attributes like `required` and `pattern` in a semantic `<form>` provides a better, more accessible user experience compared to custom JavaScript `alert()` dialogues. It allows users to submit the form seamlessly using the 'Enter' key and presents validation bubbles that screen readers can easily interpret.
+**Action:** When adding validation or interactivity to simple input fields, wrap them in a `<form>` element, use HTML5 validation attributes, and manage form submission by passing the event to an `onsubmit` handler calling `event.preventDefault()`.
